@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy — Crazy Run 2027</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --energy: #ff7a45;
+      --border: #334155;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f8fafc;
+        --card: #ffffff;
+        --text: #0f172a;
+        --muted: #475569;
+        --accent: #0284c7;
+        --energy: #ea580c;
+        --border: #e2e8f0;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    main {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 40px 20px 64px;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 24px;
+      margin-bottom: 28px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--energy);
+      margin-bottom: 8px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 32px;
+      line-height: 1.2;
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 14px;
+      margin: 0;
+    }
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 24px;
+      margin-bottom: 18px;
+    }
+    h2 {
+      margin: 0 0 10px;
+      font-size: 19px;
+      color: var(--accent);
+    }
+    p { margin: 0 0 10px; }
+    p:last-child, ul:last-child { margin-bottom: 0; }
+    ul {
+      margin: 8px 0 10px;
+      padding-left: 20px;
+    }
+    li { margin-bottom: 6px; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.92em;
+      background: rgba(148, 163, 184, 0.16);
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+    .placeholder {
+      display: inline-block;
+      background: rgba(255, 122, 69, 0.18);
+      color: var(--energy);
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      border: 1px dashed var(--energy);
+    }
+    a { color: var(--accent); }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 28px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="badge">Crazy Run 2027 · Google Play Privacy Policy</div>
+      <h1>Privacy Policy</h1>
+      <p class="meta">
+        App: <strong>Crazy Run 2027</strong> (<code>com.alvin.crazyrun</code>) ·
+        Version: 1.6.8 ·
+        Effective Date: December 25, 2026
+      </p>
+    </header>
+
+    <section>
+      <h2>1. Overview</h2>
+      <p>
+        Crazy Run 2027 is an offline-first companion app for the 266 km Hong Kong checkpoint running challenge.
+        You can browse routes, log checkpoint completions, attach proof or GPS route track images, and export
+        personal PDF result sheets entirely on your device without creating an account.
+      </p>
+      <p>
+        Optional community features (joining the event, syncing progress, and appearing on the leaderboard)
+        use Supabase with anonymous one-tap accounts. We do not collect your email address, phone number,
+        password, payment details, contacts, or advertising identifiers, and the app contains <strong>no ads</strong>
+        and <strong>no third-party analytics or tracking SDKs</strong>.
+      </p>
+    </section>
+
+    <section>
+      <h2>2. Permissions We Request</h2>
+      <ul>
+        <li><code>android.permission.INTERNET</code> — Used to connect to optional Supabase community features and download OpenStreetMap map tiles.</li>
+        <li><code>android.permission.ACCESS_NETWORK_STATE</code> — Used to detect connectivity before syncing queued check-ins and photos.</li>
+      </ul>
+      <p>
+        The app does <strong>not</strong> request GPS/location permissions, microphone access, contacts access,
+        or broad storage permissions. Photos are added only when you explicitly capture a photo with your camera
+        (via Android's system camera intent and temporary <code>FileProvider</code> URI) or select images via the Android system Photo Picker.
+      </p>
+    </section>
+
+    <section>
+      <h2>3. Data Stored Locally on Your Device</h2>
+      <p>All core challenge records are stored privately in the app's local storage on your device (Android auto-backup is disabled via <code>allowBackup="false"</code>):</p>
+      <ul>
+        <li><strong>Runner Profile:</strong> Your chosen display name (up to 24 characters), avatar style preference, and theme/language settings.</li>
+        <li><strong>Challenge Progress:</strong> Checkpoint completions, arrival timestamps, check-in method, and optional personal run plans.</li>
+        <li><strong>Attached Images:</strong> Checkpoint proof photos and optional GPS route track screenshots that you select or capture.</li>
+        <li><strong>Authentication Tokens (if you join the event):</strong> Anonymous Supabase session tokens and generated user ID used to authenticate sync requests.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>4. Photo Privacy &amp; EXIF Metadata Removal</h2>
+      <p>
+        Before any selected or captured image is saved privately to the app or uploaded to cloud storage,
+        Crazy Run 2027 decodes, rotates upright, resizes (maximum 1600 px on the longest side), and re-encodes
+        the image as a clean JPEG. This process <strong>automatically strips EXIF metadata</strong>, including
+        embedded GPS coordinates, camera model, and original metadata tags.
+      </p>
+    </section>
+
+    <section>
+      <h2>5. Optional Cloud Sync &amp; Community Data</h2>
+      <p>Only if you choose to tap <strong>Join Event</strong> in the Community tab, the following data is transmitted over HTTPS to our Supabase backend:</p>
+      <ul>
+        <li><strong>Anonymous Account Identifier:</strong> A randomly generated UUID created via Supabase Anonymous Sign-In (no email or password required).</li>
+        <li><strong>Display Name:</strong> The runner name you entered (shown on the event leaderboard/directory if opted in).</li>
+        <li><strong>Event Progress:</strong> Completed checkpoints, arrival timestamps, check-in method, completion status, and leaderboard visibility preference.</li>
+        <li><strong>Proof &amp; GPS Track Photos:</strong> EXIF-stripped JPEG images stored in private authenticated storage (<code>checkpoint-photos</code>) for event review and verification.</li>
+        <li><strong>Run Plans:</strong> Optional planned checkpoint segments synced to your anonymous profile.</li>
+      </ul>
+      <p>
+        If you use the leaderboard toggle, your display name, completed checkpoint count, and completed distance
+        are visible to other participants in the event. You may turn off leaderboard visibility at any time.
+      </p>
+    </section>
+
+    <section>
+      <h2>6. Map Tiles (OpenStreetMap / osmdroid)</h2>
+      <p>
+        The interactive route map downloads map tiles from OpenStreetMap tile servers using the <code>osmdroid</code> library.
+        Standard HTTP requests (such as your IP address and requested map tile coordinates) are sent directly to the
+        map tile provider to display map imagery. The app does not send your display name or user ID to map tile servers.
+      </p>
+    </section>
+
+    <section>
+      <h2>7. PDF Result Sheet Exports</h2>
+      <p>
+        When you generate and share a Personal Result Sheet PDF, the file is created locally in the app cache and
+        handed to the Android Share Sheet only when you choose to share or save it. You control where the exported PDF is sent.
+      </p>
+    </section>
+
+    <section>
+      <h2>8. Data Retention &amp; Deletion</h2>
+      <ul>
+        <li><strong>Local Data:</strong> You can edit or delete individual checkpoint check-ins and photos inside the app at any time. Uninstalling the app permanently deletes all local data stored on your device.</li>
+        <li><strong>Cloud Event Data:</strong> If you joined the online event, you can delete your cloud participation record, completions, and uploaded checkpoint photos from within the app's settings/community controls (which removes your <code>event_participants</code> record and associated files in cloud storage).</li>
+        <li><strong>Manual Requests:</strong> To request deletion of any remaining event data associated with your runner display name, contact us at the email address below.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>9. Children's Privacy</h2>
+      <p>
+        Crazy Run 2027 is designed for adult endurance runners participating in a 266 km challenge and is not directed
+        at children under 13. We do not knowingly collect personal information from children.
+      </p>
+    </section>
+
+    <section>
+      <h2>10. Changes to This Policy</h2>
+      <p>
+        We may update this Privacy Policy when app features or legal requirements change. Any updates will be posted
+        at this URL with a revised effective date.
+      </p>
+    </section>
+
+    <section>
+      <h2>11. Contact Us</h2>
+      <p>
+        If you have questions about this Privacy Policy or wish to request data deletion, please contact:
+      </p>
+      <p>
+        <strong>Developer:</strong> Crazy Run 2027 Team<br>
+        <strong>Email:</strong> <a href="mailto:alviny.yeung@gmail.com">alviny.yeung@gmail.com</a>
+      </p>
+    </section>
+
+    <footer>
+      &copy; 2026 Crazy Run 2027 · Package <code>com.alvin.crazyrun</code>
+    </footer>
+  </main>
+</body>
+</html>
